@@ -725,48 +725,7 @@ Utilizei **Cursor** (com modelo Claude) como copiloto durante todo o desenvolvim
 
 ### Prompts que Geraram Valor
 
-#### Prompt 1: Geração do Schema Prisma
-```
-Crie um schema Prisma para uma entidade Contact com os campos:
-id (UUID), name, email (único), phone, createdAt, updatedAt.
-Inclua índices apropriados para busca e performance.
-```
-
-**Resultado:** Schema gerado com índices em `email` e `name`.
-
-**Revisão Manual:**
-- ✅ Índices corretos
-- ✅ Tipos adequados
-- ✅ Constraints de unicidade
-- ✅ Nome da tabela customizado (`@@map("contacts")`)
-
-**Aceito:** Sim, com pequenos ajustes de formatação.
-
----
-
-#### Prompt 2: Refatoração do Error Handler
-```
-Refatore o error handler para:
-1. Capturar erros do Zod (validação)
-2. Capturar erros do Prisma (P2002 para duplicatas)
-3. Retornar códigos HTTP corretos (400, 404, 409, 500)
-4. Mensagens de erro claras e consistentes
-```
-
-**Resultado:** Middleware centralizado com classe `AppError` e tratamento específico para cada tipo de erro.
-
-**Revisão Manual:**
-- ✅ Códigos HTTP corretos
-- ✅ Tratamento de ZodError
-- ✅ Tratamento de Prisma errors (P2002)
-- ⚠️ Adicionei logging estruturado manualmente
-- ⚠️ Melhorei mensagens de erro para português
-
-**Aceito:** Sim, com melhorias manuais.
-
----
-
-#### Prompt 3: Componente React com Validação
+#### Prompt 1: Componente React com Validação
 ```
 Crie um componente ContactForm em React + TypeScript que:
 1. Aceita um contact opcional (para edição)
@@ -789,7 +748,7 @@ Crie um componente ContactForm em React + TypeScript que:
 
 ---
 
-#### Prompt 4: Estrutura de Testes
+#### Prompt 2: Estrutura de Testes
 ```
 Crie um teste unitário para ContactService que:
 1. Testa criação de contato
