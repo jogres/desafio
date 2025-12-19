@@ -1,6 +1,5 @@
 # 🧠 Context Challenge - Cadastro de Contatos
 
-Documentação e Front-Feitos em IA
 
 Aplicação full-stack de cadastro de contatos desenvolvida para demonstrar engenharia de software, clareza contextual e raciocínio técnico.
 
