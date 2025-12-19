@@ -939,7 +939,7 @@ Não requer variáveis de ambiente no momento (API URL via proxy do Vite).
 
 Este projeto foi desenvolvido como parte de um desafio técnico.
 
-## 👤 Autor
+## 👤 Wesley da rocha silva
 
 Desenvolvido com foco em **engenharia de software, clareza contextual e raciocínio técnico**.
 
