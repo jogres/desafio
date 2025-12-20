@@ -55,7 +55,6 @@ desafio/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/      # Componentes React
-│   │   ├── services/        # Cliente API
 │   │   ├── types/           # TypeScript types
 │   │   └── __tests__/       # Testes
 │   └── package.json

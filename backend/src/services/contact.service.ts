@@ -17,16 +17,35 @@ export interface PaginatedResult<T> {
 
 export class ContactService {
   async findAll(params: QueryParamsInput): Promise<PaginatedResult<any>> {
-    const { q, page, pageSize, sort = 'createdAt', order = 'desc' } = params;
+    const { q, page, pageSize, sort = 'createdAt', order = 'desc', dateFrom, dateTo } = params;
     const skip = (page - 1) * pageSize;
 
-    const where: Prisma.ContactWhereInput = q
-      ? {
-          OR: [
-            { name: { contains: q, mode: 'insensitive' } },
-            { email: { contains: q, mode: 'insensitive' } },
-          ],
-        }
+    const whereConditions: Prisma.ContactWhereInput[] = [];
+
+    if (q) {
+      whereConditions.push({
+        OR: [
+          { name: { contains: q, mode: 'insensitive' } },
+          { email: { contains: q, mode: 'insensitive' } },
+        ],
+      });
+    }
+
+    if (dateFrom || dateTo) {
+      const dateFilter: Prisma.DateTimeFilter = {};
+      if (dateFrom) {
+        dateFilter.gte = new Date(dateFrom);
+      }
+      if (dateTo) {
+        const endDate = new Date(dateTo);
+        endDate.setHours(23, 59, 59, 999);
+        dateFilter.lte = endDate;
+      }
+      whereConditions.push({ createdAt: dateFilter });
+    }
+
+    const where: Prisma.ContactWhereInput = whereConditions.length > 0
+      ? { AND: whereConditions }
       : {};
 
     const [data, total] = await Promise.all([

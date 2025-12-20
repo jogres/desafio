@@ -15,6 +15,8 @@ export const queryParamsSchema = z.object({
   pageSize: z.coerce.number().int().positive().max(100).default(10),
   sort: z.enum(['name', 'email', 'createdAt']).optional(),
   order: z.enum(['asc', 'desc']).default('asc'),
+  dateFrom: z.string().optional(),
+  dateTo: z.string().optional(),
 });
 
 export type CreateContactInput = z.infer<typeof createContactSchema>;
