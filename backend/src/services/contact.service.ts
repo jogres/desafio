@@ -1,12 +1,11 @@
-import { PrismaClient, Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { AppError } from '../middleware/errorHandler.js';
 import {
   CreateContactInput,
   UpdateContactInput,
   QueryParamsInput,
 } from '../validators/contact.validator.js';
-
-const prisma = new PrismaClient();
 
 export interface PaginatedResult<T> {
   data: T[];

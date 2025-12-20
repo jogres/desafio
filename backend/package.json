@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "prebuild": "prisma generate",
     "build": "tsc",
+    "prestart": "prisma generate",
     "start": "node dist/server.js",
     "test": "vitest",
     "db:migrate": "prisma migrate dev",

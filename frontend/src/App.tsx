@@ -43,9 +43,10 @@ function App() {
       });
       setContacts(response.data.data);
       setTotal(response.data.total);
-    } catch (err) {
-      setError('Erro ao carregar contatos');
-      console.error(err);
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.message || err.message || 'Erro ao carregar contatos';
+      setError(errorMessage);
+      console.error('Erro ao carregar contatos:', err);
     } finally {
       setLoading(false);
     }

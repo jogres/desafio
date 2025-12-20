@@ -44,6 +44,10 @@ describe('ContactService', () => {
       page: 1,
       pageSize: 10,
       order: 'asc',
+      sort: 'name',
+      q: '',
+      dateFrom: '',
+      dateTo: '',
     });
 
     expect(result.data).toHaveLength(2);
@@ -51,4 +55,3 @@ describe('ContactService', () => {
     expect(result.page).toBe(1);
   });
 });
-
