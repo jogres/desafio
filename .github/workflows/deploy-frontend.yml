@@ -11,29 +11,48 @@ jobs:
   deploy:
     name: Deploy to Vercel
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-      
+
       - name: Cache node_modules (frontend)
         uses: actions/cache@v4
         with:
           path: frontend/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          # corrigido para usar o package-lock da pasta frontend
+          key: ${{ runner.os }}-node-${{ hashFiles('frontend/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-node-
-      
+
       - name: Install dependencies
         working-directory: ./frontend
         run: npm ci
-      
+
+      - name: Build Project (frontend)
+        working-directory: ./frontend
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+
+      - name: Show build output (debug)
+        working-directory: ./frontend
+        # Ajuste 'dist' para 'build' caso seu projeto gere 'build' em vez de 'dist'
+        run: |
+          echo "Listing frontend root:"
+          ls -la
+          echo "Listing build output (dist):"
+          ls -la dist || echo "No dist directory"
+          echo "Listing build output (build):"
+          ls -la build || echo "No build directory"
+
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
+<<<<<<< HEAD
       
       - name: Pull Vercel Environment Information
         working-directory: ./frontend
@@ -59,4 +78,12 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+=======
+>>>>>>> e134ea4e4f6f4ca249e1d4b8829531a9b81d9e22
 
+      - name: Deploy Project Artifacts to Vercel (explicit output folder)
+        # Deploy da pasta gerada — troque 'dist' por 'build' se necessário
+        run: vercel deploy frontend/dist --prod --token=${{ secrets.VERCEL_TOKEN }} --confirm
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
