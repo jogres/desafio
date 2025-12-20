@@ -1,0 +1,28 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-backend.yml'
+
+jobs:
+  deploy:
+    name: Deploy to Render
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy to Render
+        uses: johnbeynon/render-deploy-action@v0.0.8
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID_BACKEND }}
+          api-key: ${{ secrets.RENDER_API_KEY }}
+          
+      - name: Run migrations
+        run: |
+          echo "Migrations devem ser executadas manualmente no Render ou via webhook"
+          echo "Configure o webhook do Render para executar migrações após o deploy"
+

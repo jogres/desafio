@@ -15,6 +15,7 @@ Aplicação full-stack de cadastro de contatos desenvolvida para demonstrar enge
 - [Spec Engineering](#-spec-engineering)
 - [Context Engineering](#-context-engineering)
 - [Prompt Engineering](#-prompt-engineering)
+- [CI/CD e Deploy](#-cicd-e-deploy)
 
 ## 🛠️ Stack Tecnológica
 
@@ -192,10 +193,12 @@ Lista contatos com paginação e busca.
 - `pageSize` (opcional, padrão: 10, máx: 100): Itens por página
 - `sort` (opcional): Campo para ordenação (`name`, `email`, `createdAt`)
 - `order` (opcional, padrão: `asc`): Ordem (`asc` ou `desc`)
+- `dateFrom` (opcional): Data inicial para filtro (formato: `YYYY-MM-DD`)
+- `dateTo` (opcional): Data final para filtro (formato: `YYYY-MM-DD`)
 
 **Exemplo:**
 ```bash
-GET /contacts?q=ana&page=1&pageSize=10&sort=name&order=asc
+GET /contacts?q=ana&page=1&pageSize=10&sort=name&order=asc&dateFrom=2024-01-01&dateTo=2024-12-31
 ```
 
 **Resposta:**
@@ -324,13 +327,16 @@ Exclui um contato.
 
 ### Opcionais ✅
 - [x] Ordenação (`sort` e `order`)
+- [x] Ordenação por nome (A-Z / Z-A)
+- [x] Ordenação por data de criação (mais recentes / mais antigos)
+- [x] Filtro por intervalo de datas (`dateFrom` e `dateTo`)
 - [x] Testes unitários (backend e frontend)
 - [x] Docker Compose com PostgreSQL
 - [x] Estrutura modular e escalável
+- [x] CI/CD (GitHub Actions)
+- [x] Deploy (Vercel/Render)
 
 ### Não Implementadas
-- [ ] CI/CD (GitHub Actions)
-- [ ] Deploy (Vercel/Render)
 - [ ] Testes E2E
 
 ## 🧠 Spec Engineering
@@ -360,6 +366,15 @@ Exclui um contato.
    - Campos disponíveis: `name`, `email`, `createdAt`
    - Ordem padrão: `asc`
    - Se não especificado, ordena por `createdAt desc`
+   - Interface permite alternar entre A-Z / Z-A para nome
+   - Interface permite alternar entre mais recentes / mais antigos para data
+
+6. **Filtro por Data:**
+   - Parâmetros `dateFrom` e `dateTo` permitem filtrar contatos por intervalo de criação
+   - Formato: `YYYY-MM-DD`
+   - `dateFrom`: inclui contatos criados a partir desta data (inclusive)
+   - `dateTo`: inclui contatos criados até esta data (inclusive, até 23:59:59)
+   - Ambos os parâmetros são opcionais e podem ser usados independentemente
 
 ### Perguntas que Faria ao Time
 
@@ -891,6 +906,71 @@ PORT=3001
 
 Não requer variáveis de ambiente no momento (API URL via proxy do Vite).
 
+Para produção, configure:
+```env
+VITE_API_URL=https://seu-backend-url.com
+```
+
+## 🚀 CI/CD e Deploy
+
+### GitHub Actions
+
+O projeto inclui workflows do GitHub Actions para CI/CD:
+
+#### CI (Continuous Integration)
+
+O workflow `.github/workflows/ci.yml` executa automaticamente:
+- Testes do backend (com PostgreSQL em container)
+- Testes do frontend
+- Build do backend
+- Build do frontend
+
+**Triggers:**
+- Push para branches `main` ou `develop`
+- Pull requests para `main` ou `develop`
+
+#### Deploy do Backend (Render)
+
+O workflow `.github/workflows/deploy-backend.yml` faz deploy automático do backend no Render.
+
+**Configuração necessária:**
+
+1. Crie um serviço no Render (Web Service)
+2. Configure os seguintes secrets no GitHub:
+   - `RENDER_API_KEY`: Sua API key do Render
+   - `RENDER_SERVICE_ID_BACKEND`: ID do serviço do backend no Render
+
+**Como obter os valores:**
+- `RENDER_API_KEY`: Gere em https://dashboard.render.com/account/api-keys
+- `RENDER_SERVICE_ID_BACKEND`: Encontre no URL do serviço: `https://dashboard.render.com/web/[SERVICE_ID]`
+
+**Nota:** As migrações do Prisma devem ser executadas manualmente no Render ou via webhook após o deploy.
+
+#### Deploy do Frontend (Vercel)
+
+O workflow `.github/workflows/deploy-frontend.yml` faz deploy automático do frontend no Vercel.
+
+**Configuração necessária:**
+
+1. Crie um projeto no Vercel
+2. Configure os seguintes secrets no GitHub:
+   - `VERCEL_TOKEN`: Token de autenticação do Vercel
+   - `VERCEL_ORG_ID`: ID da organização no Vercel
+   - `VERCEL_PROJECT_ID`: ID do projeto no Vercel
+   - `VITE_API_URL`: URL da API do backend (para produção)
+
+**Como obter os valores:**
+- `VERCEL_TOKEN`: Gere em https://vercel.com/account/tokens
+- `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`: Execute `vercel link` localmente ou encontre no dashboard do Vercel
+- `VITE_API_URL`: URL do backend em produção (ex: `https://seu-backend.onrender.com`)
+
+**Configurar secrets no GitHub:**
+1. Vá para Settings → Secrets and variables → Actions
+2. Adicione cada secret listado acima
+
+**Triggers de Deploy:**
+- Backend: Push para `main` quando há mudanças em `backend/**`
+- Frontend: Push para `main` quando há mudanças em `frontend/**`
 
 ## 📄 Licença
 
