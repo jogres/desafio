@@ -960,13 +960,46 @@ O workflow `.github/workflows/deploy-frontend.yml` faz deploy automático do fro
    - `VITE_API_URL`: URL da API do backend (para produção)
 
 **Como obter os valores:**
-- `VERCEL_TOKEN`: Gere em https://vercel.com/account/tokens
-- `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`: Execute `vercel link` localmente ou encontre no dashboard do Vercel
-- `VITE_API_URL`: URL do backend em produção (ex: `https://seu-backend.onrender.com`)
+
+1. **VERCEL_TOKEN:**
+   - Acesse https://vercel.com/account/tokens
+   - Clique em "Create Token"
+   - Dê um nome descritivo (ex: "GitHub Actions Deploy")
+   - Copie o token gerado (você só verá ele uma vez!)
+
+2. **VERCEL_ORG_ID e VERCEL_PROJECT_ID:**
+   - **Opção 1 (Recomendada):** Execute localmente:
+     ```bash
+     cd frontend
+     npm install -g vercel
+     vercel login
+     vercel link
+     ```
+     Isso criará um arquivo `.vercel/project.json` com os IDs necessários.
+   
+   - **Opção 2:** No dashboard do Vercel:
+     - Acesse seu projeto no Vercel
+     - Vá em Settings → General
+     - O `Project ID` está visível na página
+     - O `Org ID` está na URL: `https://vercel.com/[ORG_ID]/[PROJECT_NAME]`
+
+3. **VITE_API_URL:**
+   - URL do backend em produção (ex: `https://seu-backend.onrender.com`)
 
 **Configurar secrets no GitHub:**
-1. Vá para Settings → Secrets and variables → Actions
-2. Adicione cada secret listado acima
+1. Vá para o repositório no GitHub
+2. Clique em **Settings** → **Secrets and variables** → **Actions**
+3. Clique em **New repository secret**
+4. Adicione cada secret listado acima com os nomes exatos:
+   - `VERCEL_TOKEN`
+   - `VERCEL_ORG_ID`
+   - `VERCEL_PROJECT_ID`
+   - `VITE_API_URL`
+
+**⚠️ Importante:** 
+- Certifique-se de que todos os secrets estão configurados antes de fazer push para a branch `main`
+- O workflow falhará se algum secret estiver faltando ou vazio
+- Os secrets são sensíveis e não devem ser commitados no código
 
 **Triggers de Deploy:**
 - Backend: Push para `main` quando há mudanças em `backend/**`
