@@ -22,13 +22,14 @@ jobs:
       
       - name: Cache node modules
         uses: actions/cache@v4
+        id: cache-frontend-deploy
         with:
           path: |
             frontend/node_modules
             ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-frontend-node-${{ hashFiles('package-lock.json') }}
           restore-keys: |
-            ${{ runner.os }}-node-
+            ${{ runner.os }}-frontend-node-
       
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
