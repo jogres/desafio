@@ -32,29 +32,54 @@ jobs:
         working-directory: ./frontend
         run: npm ci
 
+      - name: Build Project
+        working-directory: ./frontend
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
 
-      - name: Pull Vercel Environment Information
+      - name: Verify build output
         working-directory: ./frontend
-        run: vercel pull --yes --environment=production
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          echo "=== Verificando build output ==="
+          if [ ! -d "dist" ]; then
+            echo "::error::Diretório dist não encontrado após o build"
+            exit 1
+          fi
+          echo "Conteúdo do diretório dist:"
+          ls -la dist/
+          if [ ! -f "dist/index.html" ]; then
+            echo "::error::index.html não encontrado em dist/"
+            exit 1
+          fi
+          echo "✓ Build verificado com sucesso"
 
-      - name: Build Project Artifacts
+      - name: Verify Vercel configuration
         working-directory: ./frontend
-        run: vercel build --prod
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: |
+          echo "=== Verificando configuração do Vercel ==="
+          if [ ! -f "vercel.json" ]; then
+            echo "::error::vercel.json não encontrado em frontend/"
+            exit 1
+          fi
+          echo "Conteúdo do vercel.json:"
+          cat vercel.json
+          echo "✓ Configuração do Vercel verificada"
 
-      - name: Deploy Project Artifacts to Vercel
+      - name: Deploy to Vercel
         working-directory: ./frontend
-        run: vercel deploy --prebuilt --prod
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::VERCEL_TOKEN secret não está configurado no GitHub Secrets"
+            echo "Configure VERCEL_TOKEN, VERCEL_ORG_ID e VERCEL_PROJECT_ID em Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          echo "=== Fazendo deploy para Vercel ==="
+          echo "⚠️ IMPORTANTE: Certifique-se de que o Root Directory está configurado como 'frontend' no dashboard do Vercel"
+          vercel deploy dist --prod --token=$VERCEL_TOKEN --yes
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
