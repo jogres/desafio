@@ -952,17 +952,8 @@ O workflow `.github/workflows/deploy-frontend.yml` faz deploy automático do fro
 
 **Configuração necessária:**
 
-1. **Crie um projeto no Vercel:**
-   - Acesse https://vercel.com
-   - Importe o repositório do GitHub
-   - ⚠️ **IMPORTANTE:** Configure o **Root Directory** como `frontend`
-     - Vá em Settings → General → Root Directory
-     - Defina como `frontend`
-   - Framework Preset: Vite
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-
-2. **Configure os seguintes secrets no GitHub:**
+1. Crie um projeto no Vercel
+2. Configure os seguintes secrets no GitHub:
    - `VERCEL_TOKEN`: Token de autenticação do Vercel
    - `VERCEL_ORG_ID`: ID da organização no Vercel
    - `VERCEL_PROJECT_ID`: ID do projeto no Vercel
@@ -970,15 +961,8 @@ O workflow `.github/workflows/deploy-frontend.yml` faz deploy automático do fro
 
 **Como obter os valores:**
 - `VERCEL_TOKEN`: Gere em https://vercel.com/account/tokens
-- `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`: 
-  - Execute `vercel link` localmente na pasta `frontend/` OU
-  - Encontre no dashboard do Vercel (Settings → General)
+- `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`: Execute `vercel link` localmente ou encontre no dashboard do Vercel
 - `VITE_API_URL`: URL do backend em produção (ex: `https://seu-backend.onrender.com`)
-
-**⚠️ Problema comum:** Se o Vercel estiver mostrando o README ao invés da aplicação:
-- Verifique se o **Root Directory** está configurado como `frontend` no Vercel
-- Verifique se o arquivo `frontend/vercel.json` existe e está correto
-- Certifique-se de que o build está gerando arquivos na pasta `frontend/dist`
 
 **Configurar secrets no GitHub:**
 1. Vá para Settings → Secrets and variables → Actions

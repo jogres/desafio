@@ -43,7 +43,6 @@ describe('ContactService', () => {
     const result = await contactService.findAll({
       page: 1,
       pageSize: 10,
-      order: 'asc',
     });
 
     expect(result.data).toHaveLength(2);

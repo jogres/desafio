@@ -6,7 +6,7 @@ import type { Contact, CreateContactInput, PaginatedResult } from './types/conta
 import './App.css';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: '/api',
   headers: {
     'Content-Type': 'application/json',
   },

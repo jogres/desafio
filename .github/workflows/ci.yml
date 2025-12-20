@@ -33,17 +33,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-      
-      - name: Cache node modules
-        uses: actions/cache@v4
-        id: cache-backend
-        with:
-          path: |
-            backend/node_modules
-            ~/.npm
-          key: ${{ runner.os }}-backend-node-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-backend-node-
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
       
       - name: Install dependencies
         working-directory: ./backend
@@ -78,17 +69,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-      
-      - name: Cache node modules
-        uses: actions/cache@v4
-        id: cache-frontend
-        with:
-          path: |
-            frontend/node_modules
-            ~/.npm
-          key: ${{ runner.os }}-frontend-node-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-frontend-node-
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
       
       - name: Install dependencies
         working-directory: ./frontend
@@ -110,17 +92,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-      
-      - name: Cache node modules
-        uses: actions/cache@v4
-        id: cache-backend-build
-        with:
-          path: |
-            backend/node_modules
-            ~/.npm
-          key: ${{ runner.os }}-backend-node-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-backend-node-
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
       
       - name: Install dependencies
         working-directory: ./backend
@@ -146,17 +119,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-      
-      - name: Cache node modules
-        uses: actions/cache@v4
-        id: cache-frontend
-        with:
-          path: |
-            frontend/node_modules
-            ~/.npm
-          key: ${{ runner.os }}-frontend-node-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-frontend-node-
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
       
       - name: Install dependencies
         working-directory: ./frontend
